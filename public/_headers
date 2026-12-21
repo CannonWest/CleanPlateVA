@@ -18,7 +18,7 @@
 /data/manifest.json
 	Cache-Control: public, max-age=60, must-revalidate
 
-/data/finder/00-f755fe3258b3.json
+/data/finder/00-a84543b32815.json
 	Cache-Control: public, max-age=31536000, immutable
 
 /data/finder/01-e0cd674b6581.json
@@ -45,10 +45,10 @@
 /data/finder/08-d9ea937beb06.json
 	Cache-Control: public, max-age=31536000, immutable
 
-/data/finder/09-701c54fb9b4c.json
+/data/finder/09-945471928eab.json
 	Cache-Control: public, max-age=31536000, immutable
 
-/data/finder/0a-d5781b8d3ec4.json
+/data/finder/0a-b35524f5b89a.json
 	Cache-Control: public, max-age=31536000, immutable
 
 /data/finder/0b-f533893e69db.json
