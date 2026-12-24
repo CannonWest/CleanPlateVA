@@ -1,8 +1,9 @@
 /**
  * The CARTO key on every basemap request (basemapRequest.ts, 2026-10-05).
- * Measured: the key does not propagate from the style URL — CARTO's style,
- * TileJSON, tiles, sprites and glyphs all name keyless URLs, on two hosts —
- * so the transform must key each one, and must leave every other host alone.
+ * The key cannot be counted on to propagate from the style URL: a keyed
+ * style named keyless URLs when measured 2026-10-05 and keyed ones on
+ * 2026-12-23. So the transform must key each URL that lacks one, pass one
+ * that has it, and leave every other host alone.
  */
 import { expect, test } from 'vitest'
 import { basemapKeyFor, isBasemapKeyRejection, transformBasemapRequest } from '../../app/basemapRequest'
@@ -34,10 +35,13 @@ test('both theme styles are keyed with the site key', () => {
     }
 })
 
-test('every URL the style leads to is keyed — TileJSON, each tile shard, sprite, glyphs', () => {
-    // The URLs CARTO's positron style and its TileJSON actually name
-    // (measured 2026-10-05), as MapLibre requests them.
+test('every URL the style leads to is keyed — tiles, sprite, glyphs, and the older TileJSON and tile shards', () => {
+    // The URLs CARTO's positron style names, as MapLibre requests them:
+    // measured 2026-12-23, then the shapes measured 2026-10-05.
     for (const url of [
+        'https://tiles.basemaps.cartocdn.com/v/20261118-01/vectortiles/carto.streets/v2/10/290/400.mvt',
+        'https://tiles.basemaps.cartocdn.com/v/20261118-01/gl/positron-gl-style/sprite@2x.json',
+        'https://tiles.basemaps.cartocdn.com/v/20261118-01/fonts/Montserrat%20Medium/0-255.pbf',
         'https://tiles.basemaps.cartocdn.com/vector/carto.streets/v1/tiles.json',
         'https://tiles-a.basemaps.cartocdn.com/vectortiles/carto.streets/v1/10/290/400.mvt',
         'https://tiles-d.basemaps.cartocdn.com/vectortiles/carto.streets/v1/14/4652/6402.mvt',

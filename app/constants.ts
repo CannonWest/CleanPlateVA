@@ -118,9 +118,9 @@ export const STYLE_DARK = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style
 // vector may follow. BROWSER keys — public by nature, they ship in the bundle
 // — so their protection is the Referer allowlist each carries on CARTO's
 // dashboard: a keyed request from a host not on that list is a 403, where a
-// keyless one is a 200 (measured). The keys do NOT propagate from the style
-// URL: style.json, tiles.json, the tiles, sprites and glyphs all name keyless
-// URLs on two hosts (measured), so basemapRequest.ts adds one to each request.
+// keyless one is a 200 (measured). Whether a key propagates from the style
+// URL to the tiles, sprites and glyphs has changed between CARTO releases, so
+// basemapRequest.ts adds it to every request that lacks one.
 //
 // Two keys, because CARTO will not put a local host on a public key ("Local
 // hosts must be on a key of their own"). One build serves every host, so the

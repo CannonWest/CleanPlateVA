@@ -124,7 +124,7 @@ async function attachScreenshot(page: Page, testInfo: TestInfo, name: string) {
 }
 
 const THEMES = [
-    // [stored choice, CARTO style name, `theme-light` on <html>]
+    // [stored choice, how CARTO's style name starts, `theme-light` on <html>]
     ['dark', 'Dark Matter', false],
     ['light', 'Positron', true],
 ] as const
@@ -138,7 +138,7 @@ for (const [theme, styleName, lightClass] of THEMES) {
             name: (window as unknown as WithHandle).__cpMap?.getStyle().name,
             lightClass: document.documentElement.classList.contains('theme-light'),
         }))
-        expect(style.name).toBe(styleName)
+        expect(style.name?.startsWith(styleName), style.name).toBe(true)
         expect(style.lightClass).toBe(lightClass)
         // Every place on the basic map is a dot (P6: no clusters by default,
         // a stack only where two share a point) — thousands at state view.

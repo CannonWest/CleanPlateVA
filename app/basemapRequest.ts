@@ -2,12 +2,14 @@
  * MapLibre's `transformRequest` for the CARTO basemap (2026-10-05): every
  * request to a CARTO basemap host carries the site's key.
  *
- * Appending `?key=` to the style URL alone is not enough — measured, the
- * style CARTO returns names keyless sprite, glyph and TileJSON URLs, and the
- * TileJSON names keyless tile URLs, across basemaps.cartocdn.com and the
- * tiles(-a…-d).basemaps.cartocdn.com hosts. So the key rides on each request
- * MapLibre makes to one of those hosts, whatever its resource type. Anything
- * else — the VBMP aerial, the site's own data — passes through untouched.
+ * Appending `?key=` to the style URL alone cannot be relied on. Measured
+ * 2026-10-05, a keyed style named keyless sprite, glyph, TileJSON and tile
+ * URLs across basemaps.cartocdn.com and tiles(-a…-d).basemaps.cartocdn.com;
+ * measured 2026-12-23, after CARTO's 2026-10 restyle, it names keyed ones on
+ * tiles.basemaps.cartocdn.com and no TileJSON. So the key rides on each
+ * request MapLibre makes to one of those hosts that lacks it, whatever its
+ * resource type. Anything else — the VBMP aerial, the site's own data —
+ * passes through untouched.
  *
  * And the key can be REFUSED where no key would not: a keyed request whose
  * Referer is missing or not on the key's allowlist is a 403, a keyless one a
