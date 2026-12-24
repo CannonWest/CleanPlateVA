@@ -9,11 +9,10 @@
  * size in px (settings.ts). The copy is the title and three short labels:
  * the lede and the System hint were cut on that same review. Every change
  * applies as it is made and is kept on the device — the App owns the state
- * and the storage; this component only asks. It opens on its own once, on
- * a visitor's first map view after the acknowledgement, and from the
- * Settings button under the band (map view only) any later time. An
- * ordinary dialog: ✕, backdrop, Escape and Done all close it; nothing here
- * is a decision (§6.1's dialog is the one with a fork).
+ * and the storage; this component only asks. It opens from the Settings
+ * button (map view only) and never on its own (2026-12-23). An ordinary
+ * dialog: ✕, backdrop, Escape and Done all close it; nothing here is a
+ * decision (§6.1's dialog is the one with a fork).
  *
  * Radix does the mechanics — the portal, the focus trap and its return,
  * the scroll lock, aria-modal-by-aria-hidden / labelledby, the groups'

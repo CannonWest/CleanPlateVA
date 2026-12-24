@@ -42,7 +42,7 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { SEARCH_LABEL, SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY, TEXT_SIZE_KEY } from '../../app/constants'
+import { SEARCH_LABEL, SETTINGS_HINT_KEY, TEXT_SIZE_KEY } from '../../app/constants'
 import { TEXT_SIZE_DEFAULT, TEXT_SIZE_MAX, TEXT_SIZE_MIN } from '../../app/settings'
 
 const PHONE = { width: 390, height: 844 }
@@ -55,11 +55,10 @@ const SIZES = Array.from(
 )
 
 async function seed(page: Page, textSize?: number) {
-    await page.addInitScript(([seen, hint, sizeKey, size]) => {
-        window.localStorage.setItem(seen as string, '1')
+    await page.addInitScript(([hint, sizeKey, size]) => {
         window.localStorage.setItem(hint as string, '1')
         if (size) window.localStorage.setItem(sizeKey as string, String(size))
-    }, [SETTINGS_SEEN_KEY, SETTINGS_HINT_KEY, TEXT_SIZE_KEY, textSize ?? 0])
+    }, [SETTINGS_HINT_KEY, TEXT_SIZE_KEY, textSize ?? 0])
 }
 
 interface Line {

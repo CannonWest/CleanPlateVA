@@ -15,7 +15,7 @@
  */
 import { expect, test } from '@playwright/test'
 import {
-    LYR_POINTS, PALETTE_KEY, SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY, SRC, THEME_KEY,
+    LYR_POINTS, PALETTE_KEY, SETTINGS_HINT_KEY, SRC, THEME_KEY,
 } from '../../app/constants'
 import { gradeHex } from '../../app/data/presentation'
 
@@ -35,7 +35,7 @@ type Probe = { __cpMap?: MapHandle; __setDataCalls?: () => number }
 test('choosing the color-blind ramp re-points the dots\' fill in place and never re-sets the source', async ({ page }) => {
     await page.addInitScript((entries) => {
         for (const [key, value] of entries) window.localStorage.setItem(key, value)
-    }, Object.entries({ [SETTINGS_SEEN_KEY]: '1', [SETTINGS_HINT_KEY]: '1', [THEME_KEY]: 'dark' }))
+    }, Object.entries({ [SETTINGS_HINT_KEY]: '1', [THEME_KEY]: 'dark' }))
     await page.goto('/?tier=lite')
     await page.waitForFunction(
         (layer) => {

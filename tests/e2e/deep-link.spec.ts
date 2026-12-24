@@ -16,7 +16,7 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { SELECT_ZOOM } from '../../app/mapCamera'
 import { stackKey } from '../../app/mapData'
-import { SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY } from '../../app/constants'
+import { SETTINGS_HINT_KEY } from '../../app/constants'
 
 interface MapHandle {
     loaded(): boolean
@@ -49,10 +49,9 @@ function lonePlace(): FinderRow {
 }
 
 async function seed(page: Page) {
-    await page.addInitScript(([seen, hint]) => {
-        window.localStorage.setItem(seen as string, '1')
+    await page.addInitScript(([hint]) => {
         window.localStorage.setItem(hint as string, '1')
-    }, [SETTINGS_SEEN_KEY, SETTINGS_HINT_KEY])
+    }, [SETTINGS_HINT_KEY])
 }
 
 /** The camera once it has settled (no ease in flight). */

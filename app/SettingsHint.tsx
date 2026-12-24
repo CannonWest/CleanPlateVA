@@ -1,6 +1,6 @@
 /**
- * The hint under the Settings pill (2026-09-07, a design request): a closeable
- * note that points UP at the pill and says where the theme and the
+ * The hint above the Settings pill (2026-09-07, a design request): a closeable
+ * note that points DOWN at the pill and says where the theme and the
  * accessibility choices live. **It is the pointer AT the accessibility
  * choices, so it is the one piece of chrome that does not whisper**
  * (design decisions on the first two looks — "make it bigger", then "give
@@ -10,11 +10,9 @@
  * that the tip carries too, so the whole shape reads as one object over a
  * busy map rather than a hairline card that blends into it. The accent
  * border is the band's own "look here" signal (an active filter pill, a
- * chosen option in the dialog). It exists because the dialog's one
- * self-opening (App, `settingsSeen`) teaches what the choices ARE and then
- * disappears — a visitor who closes it has no reason to look at a gear
- * again. The hint answers that afterwards: it renders behind the dialog on
- * a first visit and is still there when the scrim goes.
+ * chosen option in the dialog). It is the only introduction the choices
+ * get: the dialog never opens on its own (2026-12-23), and a visitor who has
+ * not been told has no reason to look at a gear.
  *
  * Help, not a notification: nothing times it out and nothing animates. It
  * stands on every map view until the visitor closes it or opens Settings

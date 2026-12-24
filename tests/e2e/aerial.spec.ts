@@ -29,7 +29,7 @@ import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import {
     BASEMAP_KEY, LYR_AERIAL, LYR_CLUSTERS, LYR_POINTS, LYR_STACKS, LYR_STACK_COUNT,
-    SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY, SRC_AERIAL, THEME_KEY,
+    SETTINGS_HINT_KEY, SRC_AERIAL, THEME_KEY,
 } from '../../app/constants'
 
 const TILE_HOST = 'vginmaps.vdem.virginia.gov'
@@ -49,7 +49,7 @@ const OWN_LAYERS = [LYR_AERIAL, LYR_CLUSTERS, LYR_POINTS, LYR_STACKS, LYR_STACK_
 async function seed(page: Page, prefs: Record<string, string> = {}) {
     await page.addInitScript((entries) => {
         for (const [key, value] of entries) window.localStorage.setItem(key, value)
-    }, Object.entries({ [SETTINGS_SEEN_KEY]: '1', [SETTINGS_HINT_KEY]: '1', ...prefs }))
+    }, Object.entries({ [SETTINGS_HINT_KEY]: '1', ...prefs }))
 }
 
 /** Open the basic map and wait until the markers have rendered. */

@@ -33,7 +33,7 @@ vi.mock('maplibre-gl/dist/maplibre-gl.css', () => ({}))
 
 const { App } = await import('../../app/App')
 const { ACK_AGREED, ACK_DECLINED, ACK_KEY } = await import('../../app/ack')
-const { SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY } = await import('../../app/constants')
+const { SETTINGS_HINT_KEY } = await import('../../app/constants')
 
 // Radix's Slider (the settings dialog's text size) measures its thumb with a
 // ResizeObserver, which jsdom does not implement. Nothing here depends on a
@@ -71,10 +71,8 @@ afterEach(async () => {
     globalThis.fetch = realFetch
 })
 
-/** A device that has met the settings dialog already — it self-opens once on
- *  a first map view, and a scrim over the assertions is noise here. */
+/** A device that has closed the Settings hint already — it is noise here. */
 function settled(): void {
-    window.localStorage.setItem(SETTINGS_SEEN_KEY, '1')
     window.localStorage.setItem(SETTINGS_HINT_KEY, '1')
 }
 
