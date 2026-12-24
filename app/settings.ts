@@ -1,7 +1,7 @@
 /**
  * The settings dialog's own state (2026-09-06, a design decision) — the two
  * preferences that are not the theme's or the cluster switch's: the TEXT
- * SIZE, and whether the dialog has introduced itself. Presentation choices
+ * SIZE, and whether the Settings hint has been closed. Presentation choices
  * like the theme (theme.ts) and clustering (clusters.ts): remembered per
  * visitor, never carried by the URL (C6 — a shared link says what you look
  * at, not how it is drawn).
@@ -15,7 +15,7 @@
  * size pre-paint by the same rule; this module owns it from then on.
  */
 
-import { SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY, TEXT_SIZE_KEY } from './constants'
+import { SETTINGS_HINT_KEY, TEXT_SIZE_KEY } from './constants'
 
 /** The ratified body size — scale 1. */
 export const TEXT_SIZE_BASE = 14
@@ -62,25 +62,7 @@ export function applyTextSize(size: number, root: HTMLElement = document.documen
     else root.style.setProperty(TEXT_SCALE_PROPERTY, String(textScale(size)))
 }
 
-/** Whether the dialog has opened on its own once (it does so on a
- *  visitor's first map view, after the acknowledgement). */
-export function storedSettingsSeen(storage: Pick<Storage, 'getItem'> = window.localStorage): boolean {
-    try {
-        return storage.getItem(SETTINGS_SEEN_KEY) === '1'
-    } catch {
-        return false
-    }
-}
-
-export function persistSettingsSeen(storage: Pick<Storage, 'setItem'> = window.localStorage): void {
-    try {
-        storage.setItem(SETTINGS_SEEN_KEY, '1')
-    } catch {
-        /* private mode */
-    }
-}
-
-/** Whether the visitor has closed the hint under the Settings pill — or
+/** Whether the visitor has closed the hint above the Settings pill — or
  *  opened Settings themselves, which answers the same question. Unset, the
  *  hint stands: it is help, not a notification, so nothing times it out. */
 export function storedSettingsHintDismissed(storage: Pick<Storage, 'getItem'> = window.localStorage): boolean {

@@ -17,7 +17,7 @@
 import { expect, test } from '@playwright/test'
 import type { Page, Route } from '@playwright/test'
 import { basemapKeyFor } from '../../app/basemapRequest'
-import { CARTO_BASEMAP_LOCAL_KEY, LYR_POINTS, SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY } from '../../app/constants'
+import { CARTO_BASEMAP_LOCAL_KEY, LYR_POINTS, SETTINGS_HINT_KEY } from '../../app/constants'
 
 type WithHandle = {
     __cpMap?: {
@@ -32,7 +32,7 @@ const keyOf = (url: string) => new URL(url).searchParams.get('key')
 async function openPainted(page: Page) {
     await page.addInitScript((entries) => {
         for (const [key, value] of entries) window.localStorage.setItem(key, value)
-    }, Object.entries({ [SETTINGS_SEEN_KEY]: '1', [SETTINGS_HINT_KEY]: '1' }))
+    }, Object.entries({ [SETTINGS_HINT_KEY]: '1' }))
     await page.goto('/?tier=lite')
     await page.waitForFunction(
         (layer) => {

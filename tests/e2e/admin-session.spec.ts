@@ -14,7 +14,7 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { ACK_AGREED, ACK_KEY } from '../../app/ack'
-import { ADMIN_SESSION_KEY, SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY } from '../../app/constants'
+import { ADMIN_SESSION_KEY, SETTINGS_HINT_KEY } from '../../app/constants'
 
 const EMAIL = 'operator@example.test'
 const LOGIN = 'https://cannonwest.cloudflareaccess.com/cdn-cgi/access/login/cleanplateva.com?kid=test'
@@ -26,7 +26,7 @@ function session(exp = Math.floor(Date.now() / 1000) + 3600) {
 async function seed(page: Page, extra: Record<string, string> = {}) {
     await page.addInitScript((entries) => {
         for (const [key, value] of entries) window.localStorage.setItem(key, value)
-    }, Object.entries({ [SETTINGS_SEEN_KEY]: '1', [SETTINGS_HINT_KEY]: '1', [ACK_KEY]: ACK_AGREED, ...extra }))
+    }, Object.entries({ [SETTINGS_HINT_KEY]: '1', [ACK_KEY]: ACK_AGREED, ...extra }))
 }
 
 /** Every request under /admin, as the visitor's page makes them. */

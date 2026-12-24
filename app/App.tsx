@@ -6,7 +6,7 @@
  * ack dialog until CRV-b builds it (briefing: restyle minimally, don't
  * build the dialog here).
  */
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { ACK_DECLINED, createAckState, forceLiteFromSearch } from './ack'
 import { SEARCH_LABEL } from './constants'
 import { createFoodApi } from './data/client'
@@ -23,8 +23,8 @@ import { persistClusters, storedClusters } from './clusters'
 import { applyPaletteClass, persistPalette, storedPalette } from './palette'
 import type { GradePalette } from './constants'
 import {
-    applyTextSize, persistSettingsHintDismissed, persistSettingsSeen, persistTextSize,
-    storedSettingsHintDismissed, storedSettingsSeen, storedTextSize,
+    applyTextSize, persistSettingsHintDismissed, persistTextSize,
+    storedSettingsHintDismissed, storedTextSize,
 } from './settings'
 import { useAppRouter } from './useAppRouter'
 import { AckDialog } from './AckDialog'
@@ -219,26 +219,14 @@ function Shell({ forceLite, ack }: {
         persistTextSize(next)
     }
 
-    // The settings dialog holds the three choices above. It opens on its
-    // own ONCE — a visitor's first map view, after the acknowledgement has
-    // been answered (never over the blocking dialog) — and from the button
-    // under the band any later time. "Seen" is stored when it opens, so a
-    // reload mid-dialog does not ask again.
+    // The settings dialog holds the three choices above. It opens from the
+    // Settings pill and never on its own (2026-12-23).
     const [settingsOpen, setSettingsOpen] = useState(false)
-    const settingsIntroduced = useRef(storedSettingsSeen())
-    useEffect(() => {
-        if (blocking || state.view !== 'map' || settingsIntroduced.current) return
-        settingsIntroduced.current = true
-        persistSettingsSeen()
-        setSettingsOpen(true)
-    }, [blocking, state.view])
 
-    // The hint under the pill (2026-09-07): where the choices live, for
-    // after that one self-opening closes. It outlives the dialog rather
-    // than racing it — rendered behind the scrim on a first visit, still
-    // there when the scrim goes — and stands on every map view until the
-    // visitor closes it OR opens Settings from the pill, which answers the
-    // same question. Nothing times it out.
+    // The hint above the pill (2026-09-07): where the choices live. It
+    // stands on every map view until the visitor closes it OR opens
+    // Settings from the pill, which answers the same question. Nothing
+    // times it out.
     const [hintDismissed, setHintDismissed] = useState(storedSettingsHintDismissed)
     const dismissHint = () => {
         if (hintDismissed) return

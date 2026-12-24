@@ -26,7 +26,7 @@ import type { Page } from '@playwright/test'
 import { ACK_AGREED, ACK_KEY } from '../../app/ack'
 import { LYR_PROPOSAL_PINS, LYR_PROPOSAL_TETHERS } from '../../app/admin/mapDraft'
 import {
-    ADMIN_SESSION_KEY, LYR_AERIAL, LYR_POINTS, MAP_DRAFT_KEY, SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY,
+    ADMIN_SESSION_KEY, LYR_AERIAL, LYR_POINTS, MAP_DRAFT_KEY, SETTINGS_HINT_KEY,
 } from '../../app/constants'
 import { SELECT_ZOOM } from '../../app/mapCamera'
 import { stackKey } from '../../app/mapData'
@@ -82,7 +82,7 @@ function smallStack(): FinderRow[] {
 async function seed(page: Page, extra: Record<string, string> = {}) {
     await page.addInitScript((entries) => {
         for (const [key, value] of entries) window.localStorage.setItem(key, value)
-    }, Object.entries({ [SETTINGS_SEEN_KEY]: '1', [SETTINGS_HINT_KEY]: '1', [ACK_KEY]: ACK_AGREED, ...extra }))
+    }, Object.entries({ [SETTINGS_HINT_KEY]: '1', [ACK_KEY]: ACK_AGREED, ...extra }))
 }
 
 const session = () => JSON.stringify({ email: EMAIL, exp: Math.floor(Date.now() / 1000) + 3600 })

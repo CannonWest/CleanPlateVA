@@ -12,15 +12,14 @@
  * The stand-in never answers, so no fix ever moves the camera.
  */
 import { expect, test } from '@playwright/test'
-import { SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY } from '../../app/constants'
+import { SETTINGS_HINT_KEY } from '../../app/constants'
 
 type Probe = { __geoCalls?: unknown[]; __cpMap?: unknown }
 
 test('a first-time visitor is not asked for their location under the terms dialog; the auto-locate fires once the terms are answered', async ({ page }) => {
-    await page.addInitScript(({ seen, hint }) => {
-        // Not the ack: this visitor has never answered. The settings dialog
-        // and its hint are marked seen so the map view is bare afterwards.
-        window.localStorage.setItem(seen, '1')
+    await page.addInitScript(({ hint }) => {
+        // Not the ack: this visitor has never answered. The Settings hint is
+        // marked closed so the map view is bare afterwards.
         window.localStorage.setItem(hint, '1')
         const calls: unknown[] = []
         ;(window as unknown as Probe).__geoCalls = calls
@@ -36,7 +35,7 @@ test('a first-time visitor is not asked for their location under the terms dialo
             configurable: true,
             value: { query: async () => ({ state: 'prompt' }) },
         })
-    }, { seen: SETTINGS_SEEN_KEY, hint: SETTINGS_HINT_KEY })
+    }, { hint: SETTINGS_HINT_KEY })
 
     await page.goto('/')
     // The terms are up, and the map is mounted behind them — the moment the

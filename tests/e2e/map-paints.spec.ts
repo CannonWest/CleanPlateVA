@@ -38,7 +38,7 @@
 import { expect, test } from '@playwright/test'
 import type { Page, TestInfo } from '@playwright/test'
 import {
-    CLUSTERS_KEY, LYR_CLUSTERS, LYR_POINTS, SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY, THEME_KEY,
+    CLUSTERS_KEY, LYR_CLUSTERS, LYR_POINTS, SETTINGS_HINT_KEY, THEME_KEY,
 } from '../../app/constants'
 
 /** The map's own API, as much of it as the probes touch. Typed here rather
@@ -56,13 +56,13 @@ interface MapHandle {
 type WithHandle = { __cpMap?: MapHandle }
 
 /** Seed the visitor's stored choices before the page's own scripts run —
- *  the theme (index.html applies it pre-paint), the switch, and the two
- *  "seen" flags so neither the settings dialog nor its hint sits over the
- *  map in the screenshot. */
+ *  the theme (index.html applies it pre-paint), the switch, and the
+ *  Settings hint's flag so it does not sit over the map in the
+ *  screenshot. */
 async function seed(page: Page, prefs: Record<string, string>) {
     await page.addInitScript((entries) => {
         for (const [key, value] of entries) window.localStorage.setItem(key, value)
-    }, Object.entries({ [SETTINGS_SEEN_KEY]: '1', [SETTINGS_HINT_KEY]: '1', ...prefs }))
+    }, Object.entries({ [SETTINGS_HINT_KEY]: '1', ...prefs }))
 }
 
 /** Open the basic map and wait until it has loaded AND `layer` has

@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 /**
  * The settings dialog's own state (2026-09-06) — the text size and the
- * "seen" flag, theme.ts's and clusters.ts's third twin: the range (12..20
+ * hint flag, theme.ts's and clusters.ts's third twin: the range (12..20
  * by 1 around the ratified 14); unset, garbage and out-of-range values that
  * read as the default; an integer round trip under its own key; a throwing
  * storage (private mode) that is the default, not an error; the scale on
- * <html> as the ratio to 14, cleared at the default; the seen flag — and
+ * <html> as the ratio to 14, cleared at the default; the hint flag — and
  * index.html's pre-paint script, run here against the same storage, so the
  * two entry points can never disagree about a visitor's first paint.
  */
@@ -13,12 +13,12 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, expect, test } from 'vitest'
 import {
-    applyTextSize, persistSettingsHintDismissed, persistSettingsSeen, persistTextSize,
-    storedSettingsHintDismissed, storedSettingsSeen, storedTextSize,
+    applyTextSize, persistSettingsHintDismissed, persistTextSize,
+    storedSettingsHintDismissed, storedTextSize,
     TEXT_SCALE_PROPERTY, TEXT_SIZE_DEFAULT, TEXT_SIZE_MAX, TEXT_SIZE_MIN, TEXT_SIZE_STEP, textScale,
     validTextSize,
 } from '../../app/settings'
-import { SETTINGS_HINT_KEY, SETTINGS_SEEN_KEY, TEXT_SIZE_KEY } from '../../app/constants'
+import { SETTINGS_HINT_KEY, TEXT_SIZE_KEY } from '../../app/constants'
 
 function memoryStorage(initial: Record<string, string> = {}) {
     const map = new Map(Object.entries(initial))
@@ -77,8 +77,6 @@ test('the size round-trips as an integer string under its own key', () => {
 test('a throwing storage is the default, not an error (private mode)', () => {
     expect(storedTextSize(throwing)).toBe(16)
     expect(() => persistTextSize(16, throwing)).not.toThrow()
-    expect(storedSettingsSeen(throwing)).toBe(false)
-    expect(() => persistSettingsSeen(throwing)).not.toThrow()
     expect(storedSettingsHintDismissed(throwing)).toBe(false)
     expect(() => persistSettingsHintDismissed(throwing)).not.toThrow()
 })
@@ -101,19 +99,6 @@ test('the hint flag: unset until the visitor closes it (or opens Settings), then
     expect(storage.map.get(SETTINGS_HINT_KEY)).toBe('1')
     expect(storedSettingsHintDismissed(storage)).toBe(true)
     expect(SETTINGS_HINT_KEY).toBe('cleanplateva.settingsHintDismissed')
-    // Independent of the dialog's own flag: the hint outlives that opening.
-    expect(SETTINGS_HINT_KEY).not.toBe(SETTINGS_SEEN_KEY)
-    expect(storedSettingsSeen(storage)).toBe(false)
-})
-
-test('the seen flag: unset until the dialog has opened on its own, then 1', () => {
-    const storage = memoryStorage()
-    expect(storedSettingsSeen(storage)).toBe(false)
-    expect(storedSettingsSeen(memoryStorage({ [SETTINGS_SEEN_KEY]: 'yes' }))).toBe(false)
-    persistSettingsSeen(storage)
-    expect(storage.map.get(SETTINGS_SEEN_KEY)).toBe('1')
-    expect(storedSettingsSeen(storage)).toBe(true)
-    expect(SETTINGS_SEEN_KEY).toBe('cleanplateva.settingsSeen')
 })
 
 test('index.html applies the same size before first paint, by the same test', () => {
