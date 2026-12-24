@@ -2,7 +2,7 @@
  * The CARTO basemap key (2026-10-05), against the live CARTO service.
  *
  *   · keyed: every request the running map makes to a CARTO basemap host —
- *     style, TileJSON, tiles, sprite, glyphs — carries the key for this host
+ *     style, tiles, sprite, glyphs — carries the key for this host
  *     and is answered. The preview is local, so that is the LOCAL key, whose
  *     Referer allowlist holds localhost / 127.0.0.1 (CARTO will not put local
  *     hosts on the public site key); a host a key lacks gets 403s, which is
@@ -59,13 +59,15 @@ test('every CARTO basemap request carries the key and is answered', async ({ pag
     const kinds = new Set(answered.map(({ url }) => {
         const path = new URL(url).pathname
         return path.endsWith('style.json') ? 'style'
-            : path.endsWith('tiles.json') ? 'tilejson'
             : path.endsWith('.mvt') ? 'tile'
             : path.includes('/sprite') ? 'sprite'
-            : path.startsWith('/fonts/') ? 'glyphs'
+            // Under a release prefix since 2026-10 (`/v/<release>/fonts/…`).
+            : path.includes('/fonts/') ? 'glyphs'
             : path
     }))
-    for (const kind of ['style', 'tilejson', 'tile', 'sprite', 'glyphs']) expect(kinds, kind).toContain(kind)
+    // No TileJSON: the style names its tiles directly since 2026-10. If one
+    // comes back, the loop below still holds it to the key.
+    for (const kind of ['style', 'tile', 'sprite', 'glyphs']) expect(kinds, kind).toContain(kind)
     // The preview runs on a local host, so this is the LOCAL key — the one
     // whose allowlist holds localhost / 127.0.0.1 (basemapKeyFor).
     const expected = basemapKeyFor(new URL(page.url()).hostname)

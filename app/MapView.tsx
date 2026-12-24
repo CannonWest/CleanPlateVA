@@ -189,8 +189,8 @@ export function MapView({
             map = new maplibregl.Map({
                 container: container.current,
                 style: darkRef.current ? STYLE_DARK : STYLE_LIGHT,
-                // The CARTO key on every basemap request — style, TileJSON,
-                // tiles, sprites, glyphs (basemapRequest.ts), the local key on
+                // The CARTO key on every basemap request — style, tiles,
+                // sprites, glyphs (basemapRequest.ts), the local key on
                 // a local host and the site key elsewhere; it survives
                 // setStyle, so the theme swap below is keyed too. Until the
                 // key is refused: then keyless for the rest of the session

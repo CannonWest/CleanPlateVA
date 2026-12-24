@@ -165,17 +165,18 @@ const OURS = new Set<string>([LYR_AERIAL, LYR_CLUSTERS, LYR_POINTS, LYR_STACKS, 
  *  The seam is the layer after the LAST non-symbol one, not the first
  *  symbol one — the two are not the same, and assuming they were shipped a
  *  bug that only dark-matter hid (caught live, 2026-09-07). dark-matter
- *  paints all 66 of its fills and lines and then all its text, so its first
+ *  paints all 67 of its fills and lines and then all its text, so its first
  *  symbol IS the seam; positron puts `waterway_label` at index 13 and then
- *  draws 53 more layers of roads, buildings and boundaries over it, so
+ *  draws 54 more layers of roads, buildings and boundaries over it, so
  *  inserting at ITS first symbol left the photograph under most of the
  *  cartography — a white map with imagery showing through the gaps. Both
  *  styles end their drawing at `boundary_country_inner`; this finds that
  *  edge without naming it.
  *
  *  The cost of taking the seam this late is that a label written BEFORE the
- *  basemap finishes drawing goes under the photo too. Measured: positron
- *  loses exactly one of its 27 label layers that way (`waterway_label` —
+ *  basemap finishes drawing goes under the photo too. Measured 2026-12-23
+ *  (CARTO release 20261118-01), as every count here: positron
+ *  loses exactly one of its 28 label layers that way (`waterway_label` —
  *  river and stream names, which the photograph shows anyway) and
  *  dark-matter loses none. Every place, road, POI and house-number label
  *  rides over the imagery in both. Pinned in tests/e2e/aerial.spec.ts, so a

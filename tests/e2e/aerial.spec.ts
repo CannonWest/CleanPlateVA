@@ -141,7 +141,9 @@ test('the Layers pill flips to the aerial: VGIN serves tiles, and the markers ne
 
 // The case the first cut got wrong. Run against BOTH real CARTO styles: the
 // rule is "under everything the basemap draws, over everything it writes",
-// and only the live style can say where that seam actually falls.
+// and only the live style can say where that seam actually falls. The name
+// is matched by its start: CARTO renamed both in 2026-10
+// ("Dark Matter (Protomaps)"), and which theme loaded is all it says here.
 for (const [theme, styleName] of [['dark', 'Dark Matter'], ['light', 'Positron']] as const) {
     test(`${theme} theme: every drawn ${styleName} layer is UNDER the photo and every label is over it`, async ({ page }) => {
         await seed(page, { [THEME_KEY]: theme, [BASEMAP_KEY]: 'aerial' })
@@ -149,7 +151,7 @@ for (const [theme, styleName] of [['dark', 'Dark Matter'], ['light', 'Positron']
         await waitForAerial(page)
 
         const { name, ids, basemap, markers } = await stack(page, OWN_LAYERS)
-        expect(name).toBe(styleName)
+        expect(name.startsWith(styleName), name).toBe(true)
         const aerialAt = ids.indexOf(LYR_AERIAL)
         expect(aerialAt).toBeGreaterThan(-1)
 
@@ -169,7 +171,7 @@ for (const [theme, styleName] of [['dark', 'Dark Matter'], ['light', 'Positron']
 
         // The accepted loss, pinned so a CARTO restyle cannot widen it
         // quietly: positron interleaves ONE label with its cartography
-        // (`waterway_label`, river and stream names, at index 13 of 93), so
+        // (`waterway_label`, river and stream names, at index 13 of 95), so
         // that one goes under the photo — you can see the water anyway.
         // dark-matter writes nothing before it finishes drawing, so it
         // loses none. Anything more than this is a regression.
@@ -187,7 +189,7 @@ test('a theme swap keeps the aerial: style.load re-applies it on the new style',
     await seed(page, { [THEME_KEY]: 'dark', [BASEMAP_KEY]: 'aerial' })
     await openPainted(page)
     await waitForAerial(page)
-    expect((await stack(page, OWN_LAYERS)).name).toBe('Dark Matter')
+    expect((await stack(page, OWN_LAYERS)).name).toMatch(/^Dark Matter/)
 
     // setStyle drops every custom source and layer; style.load puts them
     // back from the refs, the aerial included.
@@ -195,7 +197,7 @@ test('a theme swap keeps the aerial: style.load re-applies it on the new style',
     await page.getByRole('radio', { name: 'Light' }).click()
     await page.keyboard.press('Escape')
     await page.waitForFunction(
-        () => (window as unknown as WithHandle).__cpMap?.getStyle().name === 'Positron',
+        () => (window as unknown as WithHandle).__cpMap?.getStyle().name?.startsWith('Positron'),
         undefined,
         { timeout: 30_000 },
     )
